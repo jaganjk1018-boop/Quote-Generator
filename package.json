@@ -1,0 +1,15 @@
+{
+  "name": "quote-generator-with-history",
+  "version": "1.0.0",
+  "description": "Quote Generator application that fetches random quotes from external APIs and persists quote history in SQLite.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "author": "Janakiraman E <jaganjk1018@gmail.com>",
+  "license": "MIT"
+}

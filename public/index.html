@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quote Generator with History</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">&ldquo;</span>
+        <div>
+          <h1>Quote Archive</h1>
+          <p class="subtitle">External API Integration &amp; SQLite History</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <label class="provider-control" for="providerSelect">
+          <span class="control-label">API Source</span>
+          <select id="providerSelect" aria-label="External quote API provider">
+            <option value="auto">Auto (DummyJSON &rarr; ZenQuotes)</option>
+            <option value="dummyjson">DummyJSON API</option>
+            <option value="zenquotes">ZenQuotes API</option>
+          </select>
+        </label>
+        <button id="themeToggle" class="icon-btn" type="button" title="Toggle light or dark theme" aria-label="Toggle light or dark theme">
+          <span id="themeIcon">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="quote-stage" aria-live="polite">
+        <div class="stage-meta">
+          <div class="badge-group">
+            <span id="quoteSourceBadge" class="badge badge-source">API Ready</span>
+            <span id="quoteIdBadge" class="badge badge-id">DB #—</span>
+          </div>
+          <span id="quoteTimestamp" class="timestamp">Fetching latest quote...</span>
+        </div>
+
+        <blockquote class="quote-blockquote">
+          <p id="quoteText" class="quote-text">Loading a fresh quote from the external API...</p>
+          <footer id="quoteAuthor" class="quote-author">&mdash;</footer>
+        </blockquote>
+
+        <div id="statusBanner" class="status-banner hidden" role="status"></div>
+
+        <div class="stage-actions">
+          <div class="primary-actions">
+            <button id="fetchQuoteBtn" class="btn btn-primary" type="button">
+              <span class="btn-spinner hidden" id="fetchSpinner" aria-hidden="true"></span>
+              <span id="fetchBtnLabel">Generate Random Quote</span>
+              <kbd class="kbd-hint">G</kbd>
+            </button>
+            <button id="favoriteBtn" class="btn btn-secondary" type="button" disabled>
+              <span id="favoriteIcon" aria-hidden="true">&#9734;</span>
+              <span id="favoriteLabel">Save Favorite</span>
+            </button>
+            <button id="copyBtn" class="btn btn-secondary" type="button" disabled>
+              Copy Quote
+            </button>
+          </div>
+          <button id="togglePayloadBtn" class="btn btn-ghost" type="button" aria-expanded="false" aria-controls="payloadInspector">
+            Inspect Stored Record
+          </button>
+        </div>
+
+        <div id="payloadInspector" class="payload-inspector hidden">
+          <div class="inspector-header">
+            <span>Normalized External API &rarr; SQLite Record</span>
+            <span class="inspector-note">Persisted automatically on fetch</span>
+          </div>
+          <pre id="payloadJson" class="payload-json">{}</pre>
+        </div>
+      </section>
+
+      <section class="stats-strip" aria-label="Database Statistics">
+        <div class="stat-card">
+          <span class="stat-label">Saved in Database</span>
+          <strong id="statTotal" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Favorites</span>
+          <strong id="statFavorites" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Unique Authors</span>
+          <strong id="statAuthors" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Last Fetch Status</span>
+          <strong id="statStatus" class="stat-value stat-status">Ready</strong>
+        </div>
+      </section>
+
+      <section class="history-section" aria-label="Quote History">
+        <div class="history-header">
+          <div>
+            <h2>Quote History</h2>
+            <p class="history-caption">Every generated quote is stored in SQLite and preserved across reloads.</p>
+          </div>
+          <div class="history-controls">
+            <input
+              id="searchInput"
+              class="search-input"
+              type="search"
+              placeholder="Search quotes or authors..."
+              aria-label="Search quote history"
+            />
+            <div class="filter-pills" role="group" aria-label="Filter saved quotes">
+              <button id="filterAllBtn" class="pill active" type="button">All</button>
+              <button id="filterFavBtn" class="pill" type="button">Favorites</button>
+            </div>
+            <button id="clearHistoryBtn" class="btn btn-danger-outline" type="button">
+              Clear History
+            </button>
+          </div>
+        </div>
+
+        <div id="historyList" class="history-list"></div>
+        <div id="emptyHistory" class="empty-history hidden">
+          <p>No quotes match your current view.</p>
+          <span>Click <strong>Generate Random Quote</strong> to fetch from an external API and save it here.</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Created by <strong>Janakiraman E</strong></span>
+        <span class="footer-sep" aria-hidden="true">&middot;</span>
+        <a href="mailto:jaganjk1018@gmail.com">jaganjk1018@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
